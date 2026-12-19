@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>部落勇士試煉｜四年級南勢阿美語打怪 RPG</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2d6a45;
+      --warning: #a86418;
+      --focus: #366948;
+
+      /* Traditional Amis Weaving & Colored-Pencil Art Tokens */
+      --amis-crimson: #b83230;
+      --amis-crimson-dark: #87201e;
+      --amis-crimson-soft: #f9e4e3;
+      --amis-black: #232724;
+      --amis-ivory: #fcf9f2;
+      --spirit-gold: #c98a2c;
+      --spirit-gold-soft: #faecc8;
+      --spirit-amber: #e2a944;
+      --mist-sky-top: #dce8e4;
+      --mist-sky-mid: #f2ebdc;
+      --mist-dusk-top: #4b5d6b;
+      --mist-dusk-mid: #8b7b6e;
+      --mist-sacred-top: #2c3f4a;
+      --mist-sacred-mid: #876c52;
+      --mountain-far: #849d90;
+      --mountain-mid: #567664;
+      --mountain-near: #2e4b3a;
+      --meadow-warm: #7b8c52;
+      --meadow-moss: #5a7043;
+      --creek-water: #699da8;
+      --creek-foam: #eaf4f5;
+      --wood-dark: #5c3a21;
+      --wood-mid: #8a5632;
+      --wood-light: #c89d6c;
+      --bamboo-light: #dfd09e;
+      --bamboo-mid: #bfa463;
+      --bamboo-green: #6b8e55;
+      --skin-warm: #d9a17a;
+      --skin-shadow: #ba7f58;
+      --bead-teal: #2b7a78;
+      --bead-blue: #46698c;
+      --beast-boar: #6e4e3b;
+      --beast-boar-light: #96725a;
+      --beast-snake: #7c6845;
+      --beast-snake-gold: #c7a055;
+      --beast-bear: #2d3236;
+      --beast-bear-fur: #454c52;
+      --beast-leopard: #c9964c;
+      --beast-leopard-spot: #573d20;
+      --beast-spirit: #3c5d6b;
+      --beast-spirit-glow: #f5d88c;
+      --pencil-stroke: #332e29;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #b83230;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Tool) */
+      --display-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgba(42, 48, 43, 0.07);
+      --shadow-soft-hover: 0 8px 26px rgba(42, 48, 43, 0.12);
+      --shadow-plaque: 0 6px 0 var(--wood-dark), 0 10px 24px rgba(42, 48, 43, 0.16);
+      --border-soft: 1px solid var(--outline-variant);
+      --focus-ring: 0 0 0 3px var(--primary-container), 0 0 0 5px var(--focus);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--primary-container) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, var(--tertiary-container) 0%, transparent 42%);
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Traditional Amis Woven Border Strip */
+    .amis-woven-strip {
+      height: 14px;
+      width: 100%;
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--amis-black);
+      background: var(--amis-ivory);
+    }
+
+    /* Wooden Title Plaque Header */
+    .plaque-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      background: linear-gradient(180deg, var(--surface-container-low) 0%, var(--surface-container) 100%);
+      border: 2px solid var(--wood-dark);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .plaque-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .plaque-emblem {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+    }
+
+    .plaque-titles h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .plaque-subtitle {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--mountain-near);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-crimson {
+      background-color: var(--amis-crimson);
+      color: var(--on-error);
+      border-color: var(--amis-crimson-dark);
+    }
+    .btn-crimson:hover:not(:disabled) {
+      background-color: var(--amis-crimson-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .btn-ochre:hover:not(:disabled) {
+      background-color: var(--spirit-gold-soft);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* 5-Stage Sacred Trail Strip (Canopy cycle strip adapted with Ancestral Diamond nodes) */
+    .trail-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .trail-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+
+    .trail-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .trail-node {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--outline-variant);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .trail-node.is-done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .trail-node.is-active {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 2px var(--spirit-gold-soft);
+    }
+
+    .trail-diamond {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Warrior HUD Strip */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .hud-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    .hud-card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .hud-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .hud-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+
+    .hud-value {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .hp-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .hp-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .hp-fill.is-warning { background: var(--warning); }
+    .hp-fill.is-danger { background: var(--amis-crimson); }
+
+    /* Weapon Selector & Bag Pills */
+    .bag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .pill-toggle {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill-toggle.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .bag-btn {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .bag-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Main Stage Card */
+    .stage-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .scene-frame {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      background: var(--mist-sky-top);
+      border-bottom: 2px solid var(--wood-mid);
+      overflow: hidden;
+    }
+
+    .scene-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 260px;
+      max-height: 340px;
+    }
+
+    /* Beast HP Overlay Plaque inside Scene */
+    .beast-hud-bar {
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      left: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      pointer-events: none;
+    }
+
+    .scene-badge {
+      background: rgba(250, 246, 239, 0.92);
+      border: 1.5px solid var(--wood-dark);
+      border-radius: var(--rounded);
+      padding: 6px 12px;
+      box-shadow: var(--shadow-soft);
+      pointer-events: auto;
+    }
+
+    .scene-badge-title {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .scene-badge-sub {
+      font-size: 0.78rem;
+      color: var(--tertiary);
+      font-weight: 700;
+      margin: 2px 0 0;
+    }
+
+    .beast-status-box {
+      min-width: 210px;
+      max-width: 270px;
+      background: rgba(250, 246, 239, 0.94);
+      border: 1.5px solid var(--amis-crimson-dark);
+      border-radius: var(--rounded);
+      padding: 6px 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .beast-hp-track {
+      height: 9px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: 4px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .beast-hp-fill {
+      height: 100%;
+      background: var(--amis-crimson);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Floating combat callout */
+    .combat-toast {
+      position: absolute;
+      bottom: var(--space-md);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--amis-ivory);
+      border: 2px solid var(--wood-dark);
+      border-radius: var(--rounded-full);
+      padding: 6px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .combat-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-6px);
+    }
+
+    /* Quiz / Workshop / Outcome Body */
+    .stage-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .tag-pill.is-green {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.6rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      min-height: 58px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--amis-crimson-soft);
+      color: var(--amis-crimson-dark);
+      border-color: var(--amis-crimson);
+    }
+
+    .option-key {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct .option-key {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong .option-key {
+      background: var(--amis-crimson);
+      color: var(--on-error);
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 5px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .feedback-box.is-wrong {
+      border-left-color: var(--amis-crimson);
+      background: var(--amis-crimson-soft);
+      color: var(--amis-crimson-dark);
+    }
+
+    .feedback-box.is-info {
+      border-left-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .feedback-text strong {
+      font-size: 1.08rem;
+    }
+
+    /* Workshop (Shop) Layout */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .shop-card {
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .shop-card-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .item-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shop-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+
+    .shop-price {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .shop-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Summary / Outcome View */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-tile {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .stat-tile-num {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-tile-label {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+
+    .review-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .review-item {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Word Bank Reference Drawer */
+    .glossary-section {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .glossary-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .input-group label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .word-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .word-card.is-mastered {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .word-amis {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .word-zh {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      text-align: right;
+    }
+
+    /* SVG Character Animation States */
+    .anim-hero-lunge {
+      animation: heroLunge 360ms var(--ease-out);
+    }
+    .anim-beast-hit {
+      animation: beastHit 380ms var(--ease-out);
+    }
+    .anim-hero-hurt {
+      animation: heroHurt 380ms var(--ease-out);
+    }
+    .anim-beast-float {
+      animation: beastFloat 3.2s var(--ease-in-out) infinite;
+    }
+
+    @keyframes heroLunge {
+      0% { transform: translateX(0); }
+      45% { transform: translateX(26px) scale(1.03); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes beastHit {
+      0% { transform: translateX(0); opacity: 1; }
+      35% { transform: translateX(14px); opacity: 0.72; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes heroHurt {
+      0% { transform: translateX(0); opacity: 1; }
+      35% { transform: translateX(-14px); opacity: 0.7; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes beastFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* SVG Color Utility Classes (so no raw hex appears in HTML/JS body) */
+    .c-amis-red { fill: var(--amis-crimson); }
+    .c-amis-red-dark { fill: var(--amis-crimson-dark); }
+    .c-amis-black { fill: var(--amis-black); }
+    .c-amis-ivory { fill: var(--amis-ivory); }
+    .c-gold { fill: var(--spirit-gold); }
+    .c-amber { fill: var(--spirit-amber); }
+    .c-wood-dark { fill: var(--wood-dark); }
+    .c-wood-mid { fill: var(--wood-mid); }
+    .c-wood-light { fill: var(--wood-light); }
+    .c-bamboo-light { fill: var(--bamboo-light); }
+    .c-bamboo-mid { fill: var(--bamboo-mid); }
+    .c-bamboo-green { fill: var(--bamboo-green); }
+    .c-skin { fill: var(--skin-warm); }
+    .c-skin-shadow { fill: var(--skin-shadow); }
+    .c-bead-teal { fill: var(--bead-teal); }
+    .c-bead-blue { fill: var(--bead-blue); }
+    .c-mtn-far { fill: var(--mountain-far); }
+    .c-mtn-mid { fill: var(--mountain-mid); }
+    .c-mtn-near { fill: var(--mountain-near); }
+    .c-meadow { fill: var(--meadow-warm); }
+    .c-moss { fill: var(--meadow-moss); }
+    .c-creek { fill: var(--creek-water); }
+    .c-foam { fill: var(--creek-foam); }
+    .c-pencil-outline { stroke: var(--pencil-stroke); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .c-pencil-thin { stroke: var(--pencil-stroke); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+    .hidden { display: none !important; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+    }
+
+    @media (max-width: 820px) {
+      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trail-strip { grid-template-columns: 1fr; }
+      .trail-nodes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .trail-node span { display: none; }
+      .trail-node { justify-content: center; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-sm); }
+      .plaque-header { grid-template-columns: 1fr; padding: var(--space-md); }
+      .header-actions { justify-content: flex-start; }
+      .options-grid { grid-template-columns: 1fr; }
+      .beast-hud-bar { flex-direction: column; align-items: stretch; }
+      .beast-status-box { max-width: none; }
+      .stage-body { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Traditional Woven Trim -->
+    <svg class="amis-woven-strip" viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="woven-band" width="40" height="14" patternUnits="userSpaceOnUse">
+          <rect width="40" height="14" class="c-amis-ivory" />
+          <rect y="0" width="40" height="3" class="c-amis-black" />
+          <rect y="11" width="40" height="3" class="c-amis-black" />
+          <polygon points="20,2 28,7 20,12 12,7" class="c-amis-red" />
+          <polygon points="20,4.5 23.5,7 20,9.5 16.5,7" class="c-amis-ivory" />
+          <circle cx="4" cy="7" r="1.5" class="c-amis-red" />
+          <circle cx="36" cy="7" r="1.5" class="c-amis-red" />
+        </pattern>
+      </defs>
+      <rect width="1000" height="14" fill="url(#woven-band)" />
+    </svg>
+
+    <!-- Wooden Engraved Title Plaque -->
+    <header class="plaque-header">
+      <div class="plaque-brand">
+        <svg class="plaque-emblem" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" class="c-wood-light c-pencil-outline" />
+          <circle cx="40" cy="40" r="30" class="c-amis-ivory c-pencil-thin" />
+          <!-- Diamond Ancestral Eye -->
+          <polygon points="40,12 66,40 40,68 14,40" class="c-amis-red c-pencil-outline" />
+          <polygon points="40,21 57,40 40,59 23,40" class="c-amis-ivory c-pencil-thin" />
+          <polygon points="40,29 50,40 40,51 30,40" class="c-amis-black" />
+          <circle cx="40" cy="40" r="4" class="c-gold" />
+          <!-- Twin Feathers -->
+          <path d="M22,18 Q12,6 10,22 Q16,24 22,18 Z" class="c-amis-ivory c-pencil-thin" />
+          <path d="M58,18 Q68,6 70,22 Q64,24 58,18 Z" class="c-amis-ivory c-pencil-thin" />
+        </svg>
+        <div class="plaque-titles">
+          <h1>部落勇士試煉</h1>
+          <p class="plaque-subtitle">四年級南勢阿美語打怪 RPG・50 詞山林冒險試煉</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-sound" class="btn btn-secondary btn-compact" onclick="toggleSound()">
+          音效：開啟
+        </button>
+        <button type="button" id="btn-glossary" class="btn btn-ochre btn-compact" onclick="toggleGlossary()">
+          部落詞彙冊 (50)
+        </button>
+        <button type="button" id="btn-reset" class="btn btn-secondary btn-compact" onclick="handleResetClick(this)">
+          重新開始
+        </button>
+      </div>
+    </header>
+
+    <!-- 5-Stage Sacred Trail Strip -->
+    <nav class="trail-strip" aria-label="五關試煉進度">
+      <div class="trail-label">神獸試煉之路</div>
+      <div class="trail-nodes" id="trail-nodes"></div>
+    </nav>
+
+    <!-- Warrior Status HUD -->
+    <section class="hud-grid" aria-label="勇士狀態">
+      <div class="hud-card">
+        <div class="hud-kicker">
+          <span>勇士體力 HP</span>
+          <span id="hud-hp-pct">100%</span>
+        </div>
+        <div class="hud-value-row">
+          <span class="hud-value" id="hud-hp">100</span>
+          <span>/ 100</span>
+        </div>
+        <div class="hp-track">
+          <div class="hp-fill" id="hud-hp-bar"></div>
+        </div>
+      </div>
+
+      <div class="hud-card is-leaf-highlight">
+        <div class="hud-kicker">
+          <span>小米與貝珠</span>
+          <span>攻擊力 <strong id="hud-atk">30</strong></span>
+        </div>
+        <div class="hud-value-row">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="9" ry="7" class="c-amis-ivory c-pencil-thin" />
+            <path d="M5,12 Q12,9 19,12" fill="none" class="c-pencil-thin" />
+            <circle cx="12" cy="12" r="2.2" class="c-gold" />
+          </svg>
+          <span class="hud-value" id="hud-beads">0</span>
+          <span>貝珠</span>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-kicker">
+          <span>戰鬥武器選擇</span>
+          <span id="hud-combo">連擊 0</span>
+        </div>
+        <div class="bag-row">
+          <button type="button" id="weapon-arrow" class="pill-toggle is-selected" onclick="selectWeapon('arrow')">
+            神箭攻擊
+          </button>
+          <button type="button" id="weapon-flute" class="pill-toggle" onclick="selectWeapon('flute')">
+            獵笛音浪
+          </button>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-kicker">
+          <span>勇士行囊道具</span>
+          <span id="hud-crystal-note">琉璃珠 +0</span>
+        </div>
+        <div class="bag-row">
+          <button type="button" id="use-potion-btn" class="bag-btn" onclick="usePotionInBattle()">
+            竹筒泉水 ×<span id="bag-potions">0</span>
+          </button>
+          <span class="tag-pill" id="bag-charm-tag" title="HP歸零時自動發動祖靈復活">
+            鷹羽護符 ×<span id="bag-charms">0</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive RPG Stage -->
+    <section class="stage-panel" aria-live="polite">
+      <div class="scene-frame" id="scene-frame">
+        <div class="beast-hud-bar" id="beast-hud-bar">
+          <div class="scene-badge">
+            <p class="scene-badge-title" id="scene-title">第一關・山腳竹林</p>
+            <p class="scene-badge-sub" id="scene-sub">守護神獸：台灣山豬</p>
+          </div>
+          <div class="beast-status-box" id="beast-status-box">
+            <div class="hud-kicker">
+              <span id="beast-name-tag">台灣山豬</span>
+              <span>HP <strong id="beast-hp-text">90 / 90</strong></span>
+            </div>
+            <div class="beast-hp-track">
+              <div class="beast-hp-fill" id="beast-hp-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master Hand-Drawn Colored-Pencil SVG Canvas -->
+        <svg id="rpg-scene-svg" class="scene-svg" viewBox="0 0 900 320" role="img" aria-label="部落勇士與守護神獸戰鬥場景">
+          <defs>
+            <!-- Colored-Pencil Paper Edge Filter -->
+            <filter id="pencil-sketch" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <!-- Colored Pencil Hatch Texture -->
+            <pattern id="pencil-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="var(--pencil-stroke)" stroke-opacity="0.07" stroke-width="1.5" />
+            </pattern>
+            <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" id="sky-stop-1" style="stop-color: var(--mist-sky-top)" />
+              <stop offset="100%" id="sky-stop-2" style="stop-color: var(--mist-sky-mid)" />
+            </linearGradient>
+            <linearGradient id="shop-wall-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" style="stop-color: var(--bamboo-light)" />
+              <stop offset="100%" style="stop-color: var(--bamboo-mid)" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background Layer (Battle vs Workshop rendered dynamically) -->
+          <g id="svg-bg-layer"></g>
+
+          <!-- Player Warrior Layer -->
+          <g id="svg-hero-layer" filter="url(#pencil-sketch)"></g>
+
+          <!-- Projectile / Magic FX Layer -->
+          <g id="svg-fx-layer"></g>
+
+          <!-- Guardian Beast or Workshop Elder Layer -->
+          <g id="svg-beast-layer" filter="url(#pencil-sketch)"></g>
+        </svg>
+
+        <div class="combat-toast" id="combat-toast"></div>
+      </div>
+
+      <!-- Dynamic Interaction Area: Battle Quiz / Workshop Shop / Result Screen -->
+      <div class="stage-body" id="stage-body"></div>
+    </section>
+
+    <!-- Collapsible 50-Word Glossary -->
+    <section class="glossary-section hidden" id="glossary-section" aria-label="南勢阿美語 50 題單字詞彙冊">
+      <div class="glossary-controls">
+        <div>
+          <h2 style="margin: 0; font-family: var(--font-headline); font-size: var(--headline-size);">
+            南勢阿美語 50 詞部落詞彙冊
+          </h2>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            綠色標記代表你在本次試煉中已答對掌握的詞彙（<span id="mastered-count">0</span> / 50）。
+          </p>
+        </div>
+        <div class="input-group">
+          <label for="glossary-search">搜尋阿美語或中文關鍵字</label>
+          <input id="glossary-search" type="search" class="text-input" placeholder="例如：pawli、太陽、貓" oninput="renderGlossary()" />
+        </div>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </section>
+
+    <p class="footer-note">
+      題庫來源：《南勢阿美語_50題單字詞測驗.csv》｜共 50 題四選一詞彙試煉｜專為國小四年級設計
+    </p>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. Complete 50-Question Bank from 《南勢阿美語_50題單字詞測驗.csv》
+    // =========================================================================
+    const QUESTION_BANK = [
+      { id: 1, q: `數字「一」的南勢阿美語怎麼說？`, answer: `cacay`, distractors: [`tusa`, `tulu`, `sepat`], word: `cacay`, zh: `一` },
+      { id: 2, q: `數字「五」的南勢阿美語怎麼說？`, answer: `lima`, distractors: [`sepat`, `enem`, `pitu`], word: `lima`, zh: `五` },
+      { id: 3, q: `數字「十」的南勢阿美語怎麼說？`, answer: `muketep`, distractors: [`pitu`, `walu`, `siwa`], word: `muketep`, zh: `十` },
+      { id: 4, q: `南勢阿美語「tulu」代表哪一個數字？`, answer: `三`, distractors: [`二`, `四`, `六`], word: `tulu`, zh: `三` },
+      { id: 5, q: `南勢阿美語「kisu」的中文意思是什麼？`, answer: `你`, distractors: [`我`, `他`, `我們`], word: `kisu`, zh: `你` },
+      { id: 6, q: `「我」的南勢阿美語怎麼說？`, answer: `kaku`, distractors: [`kisu`, `cira`, `kamu`], word: `kaku`, zh: `我` },
+      { id: 7, q: `疑問詞「誰」的南勢阿美語怎麼說？`, answer: `cima`, distractors: [`maan`, `icuwa`, `kiya`], word: `cima`, zh: `誰` },
+      { id: 8, q: `南勢阿美語「icuwa」的中文意思是什麼？`, answer: `哪裡`, distractors: [`什麼`, `誰`, `為什麼`], word: `icuwa`, zh: `哪裡` },
+      { id: 9, q: `「爸爸」的南勢阿美語怎麼說？`, answer: `ama`, distractors: [`ina`, `vaki`, `vayi`], word: `ama`, zh: `爸爸` },
+      { id: 10, q: `「媽媽」的南勢阿美語怎麼說？`, answer: `ina`, distractors: [`ama`, `kaka`, `sava`], word: `ina`, zh: `媽媽` },
+      { id: 11, q: `南勢阿美語「vaki」可以用來稱呼下列哪一位長輩？`, answer: `男性長輩（祖父；外公；岳父）`, distractors: [`女性長輩（祖母；外婆；岳母）`, `爸爸`, `媽媽`], word: `vaki`, zh: `男性長輩` },
+      { id: 12, q: `南勢阿美語「vayi」可以用來稱呼下列哪一位長輩？`, answer: `女性長輩（祖母；外婆；岳母）`, distractors: [`男性長輩（祖父；外公；岳父）`, `姊姊`, `妹妹`], word: `vayi`, zh: `女性長輩` },
+      { id: 13, q: `「朋友」的南勢阿美語怎麼說？`, answer: `cavay`, distractors: [`wawa`, `tamdaw`, `ising`], word: `cavay`, zh: `朋友` },
+      { id: 14, q: `「老師」的南勢阿美語怎麼說？`, answer: `pasevana’ay`, distractors: [`micudaday`, `ising`, `cavay`], word: `pasevana’ay`, zh: `老師` },
+      { id: 15, q: `南勢阿美語「micudaday」的中文意思是什麼？`, answer: `學生`, distractors: [`老師`, `醫生`, `孩童`], word: `micudaday`, zh: `學生` },
+      { id: 16, q: `「眼睛」的南勢阿美語怎麼說？`, answer: `mata`, distractors: [`tangila`, `nguyus`, `tangal`], word: `mata`, zh: `眼睛` },
+      { id: 17, q: `「耳朵」的南勢阿美語怎麼說？`, answer: `tangila`, distractors: [`mata`, `pising`, `kamay`], word: `tangila`, zh: `耳朵` },
+      { id: 18, q: `南勢阿美語「kamay」是指哪一個身體部位？`, answer: `手`, distractors: [`腳`, `頭`, `臉`], word: `kamay`, zh: `手` },
+      { id: 19, q: `南勢阿美語「kuku’」是指哪一個身體部位？`, answer: `腳`, distractors: [`手`, `鼻子`, `嘴巴`], word: `kuku’`, zh: `腳` },
+      { id: 20, q: `「狗」的南勢阿美語怎麼說？`, answer: `wacu`, distractors: [`nani`, `vavuy`, `siri`], word: `wacu`, zh: `狗` },
+      { id: 21, q: `「貓」的南勢阿美語怎麼說？`, answer: `nani`, distractors: [`wacu`, `ungay`, `rarapa`], word: `nani`, zh: `貓` },
+      { id: 22, q: `南勢阿美語「vuting」是指哪一種動物？`, answer: `魚`, distractors: [`豬`, `羊`, `猴子`], word: `vuting`, zh: `魚` },
+      { id: 23, q: `南勢阿美語「tatakula’」是指哪一種動物？`, answer: `青蛙`, distractors: [`貓頭鷹`, `老鼠`, `烏龜`], word: `tatakula’`, zh: `青蛙` },
+      { id: 24, q: `「香蕉」的南勢阿美語怎麼說？`, answer: `pawli`, distractors: [`tali`, `tevus`, `kama`], word: `pawli`, zh: `香蕉` },
+      { id: 25, q: `「地瓜」的南勢阿美語怎麼說？`, answer: `vunga`, distractors: [`kiyaves`, `tamurak`, `pawli`], word: `vunga`, zh: `地瓜` },
+      { id: 26, q: `南勢阿美語「kiyaves」是指哪一種水果？`, answer: `番石榴`, distractors: [`香蕉`, `柑橘`, `柚子`], word: `kiyaves`, zh: `番石榴` },
+      { id: 27, q: `「書」的南勢阿美語怎麼說？`, answer: `cudad`, distractors: [`pida`, `mali`, `sapad`], word: `cudad`, zh: `書` },
+      { id: 28, q: `「筆」的南勢阿美語怎麼說？`, answer: `sapisurit`, distractors: [`savuric`, `elun`, `tuki`], word: `sapisurit`, zh: `筆` },
+      { id: 29, q: `南勢阿美語「savuric」是哪一種文具？`, answer: `橡皮擦`, distractors: [`筆`, `書`, `桌子`], word: `savuric`, zh: `橡皮擦` },
+      { id: 30, q: `「太陽」的南勢阿美語怎麼說？`, answer: `cidal`, distractors: [`vulad`, `vuis`, `urad`], word: `cidal`, zh: `太陽` },
+      { id: 31, q: `「月亮」的南勢阿美語怎麼說？`, answer: `vulad`, distractors: [`cidal`, `kakarayan`, `calamay`], word: `vulad`, zh: `月亮` },
+      { id: 32, q: `南勢阿美語「vuis」的中文意思是什麼？`, answer: `星星`, distractors: [`太陽`, `月亮`, `彩虹`], word: `vuis`, zh: `星星` },
+      { id: 33, q: `南勢阿美語「maurad」的中文意思是什麼？`, answer: `下雨`, distractors: [`冬天`, `夏天`, `天黑`], word: `maurad`, zh: `下雨` },
+      { id: 34, q: `「小溪」的南勢阿美語怎麼說？`, answer: `sauwac`, distractors: [`tarawadaw`, `kilakilangan`, `lalan`], word: `sauwac`, zh: `小溪` },
+      { id: 35, q: `「家」的南勢阿美語怎麼說？`, answer: `luma’`, distractors: [`cacudadan`, `panan`, `sasingaran`], word: `luma’`, zh: `家` },
+      { id: 36, q: `南勢阿美語「cacudadan」的中文意思是什麼？`, answer: `學校`, distractors: [`家`, `窗戶`, `門`], word: `cacudadan`, zh: `學校` },
+      { id: 37, q: `「今天」的南勢阿美語怎麼說？`, answer: `anini`, distractors: [`nacila`, `anucila`, `davak`], word: `anini`, zh: `今天` },
+      { id: 38, q: `南勢阿美語「kasuvucan」的中文意思是什麼？`, answer: `生日`, distractors: [`星期日`, `早上`, `晚上`], word: `kasuvucan`, zh: `生日` },
+      { id: 39, q: `「帽子」的南勢阿美語怎麼說？`, answer: `tuper`, distractors: [`vuduy`, `cukap`, `talip`], word: `tuper`, zh: `帽子` },
+      { id: 40, q: `「衣服」的南勢阿美語怎麼說？`, answer: `vuduy`, distractors: [`tuper`, `aluvu`, `satamec`], word: `vuduy`, zh: `衣服` },
+      { id: 41, q: `「飯」的南勢阿美語怎麼說？`, answer: `hemay`, distractors: [`nanum`, `velac`, `litaul`], word: `hemay`, zh: `飯` },
+      { id: 42, q: `「水」的南勢阿美語怎麼說？`, answer: `nanum`, distractors: [`hemay`, `dateng`, `kavi`], word: `nanum`, zh: `水` },
+      { id: 43, q: `「白色的」的南勢阿美語怎麼說？`, answer: `vuhecalay`, distractors: [`muhetingay`, `lahengangay`, `langdaway`], word: `vuhecalay`, zh: `白色的` },
+      { id: 44, q: `南勢阿美語「lahengangay」是什麼顏色？`, answer: `紅色的`, distractors: [`白色的`, `黑色的`, `黃色的`], word: `lahengangay`, zh: `紅色的` },
+      { id: 45, q: `「部落」的南勢阿美語怎麼說？`, answer: `niyaru’`, distractors: [`luma’`, `sauwac`, `remiad`], word: `niyaru’`, zh: `部落` },
+      { id: 46, q: `「唱歌」的南勢阿美語怎麼說？`, answer: `remadiw`, distractors: [`misakeru`, `mihulul`, `micudad`], word: `remadiw`, zh: `唱歌` },
+      { id: 47, q: `「吃早餐」的南勢阿美語怎麼說？`, answer: `maranam`, distractors: [`malahuk`, `malavi`, `minanam`], word: `maranam`, zh: `吃早餐` },
+      { id: 48, q: `南勢阿美語「mavuti’」的中文意思是什麼？`, answer: `睡覺`, distractors: [`起床`, `讀書`, `走路`], word: `mavuti’`, zh: `睡覺` },
+      { id: 49, q: `「謝謝」的南勢阿美語怎麼說？`, answer: `aray`, distractors: [`ulihaw`, `hay`, `asiruma`], word: `aray`, zh: `謝謝` },
+      { id: 50, q: `南勢阿美語「ulihaw」的中文意思是什麼？`, answer: `再見`, distractors: [`謝謝`, `是的`, `不客氣`], word: `ulihaw`, zh: `再見` }
+    ];
+
+    // =========================================================================
+    // 2. Five Progressive Guardian Beast Stages
+    // =========================================================================
+    const STAGES = [
+      {
+        id: 1,
+        shortName: `山豬`,
+        beastName: `台灣山豬`,
+        title: `第一關・山腳竹林小徑`,
+        intro: `穿過搖曳的竹林，強壯的山豬巡守員擋在石階前，考驗你的阿美語基本功！`,
+        maxHp: 90,
+        atk: 15,
+        clearReward: 25,
+        sceneKey: `bamboo`
+      },
+      {
+        id: 2,
+        shortName: `百步蛇`,
+        beastName: `菱紋百步蛇`,
+        title: `第二關・晨霧山溪岩谷`,
+        intro: `清澈的小溪（sauwac）閃著微光，背負神聖菱紋的百步蛇長老緩緩現身。`,
+        maxHp: 120,
+        atk: 18,
+        clearReward: 30,
+        sceneKey: `creek`
+      },
+      {
+        id: 3,
+        shortName: `黑熊`,
+        beastName: `台灣黑熊`,
+        title: `第三關・迷霧檜木深林`,
+        intro: `高山迷霧瀰漫古老森林，胸前有著雪白 V 字月牙的黑熊力士正等著你！`,
+        maxHp: 150,
+        atk: 20,
+        clearReward: 35,
+        sceneKey: `forest`
+      },
+      {
+        id: 4,
+        shortName: `雲豹`,
+        beastName: `高山雲豹`,
+        title: `第四關・神木雲海祭台`,
+        intro: `穿出林海來到雲海繚繞的千年神木祭台，優雅迅捷的雲豹帶來莊嚴試煉。`,
+        maxHp: 180,
+        atk: 22,
+        clearReward: 45,
+        sceneKey: `cloud`
+      },
+      {
+        id: 5,
+        shortName: `祖靈神獸`,
+        beastName: `祖靈試煉守護神`,
+        title: `最終試煉・聖山祖靈之巔`,
+        intro: `聖光從天而降，頭頂閃耀菱形祖靈之眼的守護神現身，展現你所有的勇氣與智慧！`,
+        maxHp: 210,
+        atk: 25,
+        clearReward: 80,
+        sceneKey: `sacred`
+      }
+    ];
+
+    const SHOP_ITEMS = [
+      {
+        id: `potion`,
+        name: `山泉水竹筒`,
+        subtitle: `回血藥水`,
+        price: 25,
+        desc: `盛裝清涼山泉水（nanum），在戰鬥中飲用可立即恢復 45 點體力。`,
+        iconKey: `potion`
+      },
+      {
+        id: `crystal`,
+        name: `祖靈琉璃珠`,
+        subtitle: `攻擊水晶（永久強化）`,
+        price: 40,
+        desc: `凝聚祖靈祝福的彩繪琉璃珠，每次裝備永久提升 10 點神箭／獵笛攻擊力！`,
+        iconKey: `crystal`
+      },
+      {
+        id: `charm`,
+        name: `祈福鷹羽護身符`,
+        subtitle: `復活護符（自動庇佑）`,
+        price: 55,
+        desc: `紅白黑織帶綁縛的神聖鷹羽，當體力歸零時自動發動復活並恢復 60 HP！`,
+        iconKey: `charm`
+      }
+    ];
+
+    // =========================================================================
+    // 3. Game State
+    // =========================================================================
+    let state = createFreshState();
+    let glossaryOpen = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function createFreshState() {
+      return {
+        phase: `battle`, // 'battle' | 'shop' | 'victory' | 'defeat'
+        stageIndex: 0,
+        heroHp: 100,
+        heroMaxHp: 100,
+        beastHp: STAGES[0].maxHp,
+        beads: 0,
+        baseAtk: 30,
+        crystalCount: 0,
+        potions: 1, // Start with 1 courtesy bamboo flask for 4th graders
+        charms: 0,
+        weapon: `arrow`, // 'arrow' | 'flute'
+        combo: 0,
+        maxCombo: 0,
+        totalAnswered: 0,
+        totalCorrect: 0,
+        masteredIds: [],
+        missedLog: [],
+        deck: buildShuffledDeck(),
+        currentQuestion: null,
+        awaitingNext: false,
+        lastFeedback: null
+      };
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildShuffledDeck() {
+      return shuffleArray(QUESTION_BANK.map(function (item) { return item.id; }));
+    }
+
+    function drawNextQuestion() {
+      if (!state.deck || state.deck.length === 0) {
+        state.deck = buildShuffledDeck();
+      }
+      const nextId = state.deck.shift();
+      const raw = QUESTION_BANK.find(function (q) { return q.id === nextId; }) || QUESTION_BANK[0];
+      const options = shuffleArray([raw.answer].concat(raw.distractors));
+      state.currentQuestion = {
+        id: raw.id,
+        q: raw.q,
+        answer: raw.answer,
+        word: raw.word,
+        zh: raw.zh,
+        options: options,
+        chosen: null,
+        isCorrect: null
+      };
+      state.awaitingNext = false;
+      state.lastFeedback = null;
+    }
+
+    // =========================================================================
+    // 4. Web Audio Synthesizer (Zero External Audio URLs)
+    // =========================================================================
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (type === `flute`) {
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach(function (freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = `sine`;
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.2);
+          });
+        } else if (type === `arrow`) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else if (type === `wrong`) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = `sawtooth`;
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === `chime`) {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = `triangle`;
+            osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+            gain.gain.setValueAtTime(0.1, now + idx * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.07);
+            osc.stop(now + idx * 0.07 + 0.26);
+          });
+        }
+      } catch (e) {
+        // Ignore audio failure in restricted environments
+      }
+    }
+
+    // =========================================================================
+    // 5. Hand-Drawn Colored-Pencil SVG Renderers (Zero Emoji)
+    // =========================================================================
+    function renderBackgroundSVG(sceneKey) {
+      if (sceneKey === `shop`) {
+        return `
+          <rect width="900" height="320" fill="url(#shop-wall-grad)" />
+          <!-- Bamboo Vertical Wall Slats -->
+          <g stroke="var(--wood-mid)" stroke-opacity="0.35" stroke-width="3">
+            <line x1="60" y1="0" x2="60" y2="250" /><line x1="120" y1="0" x2="120" y2="250" />
+            <line x1="180" y1="0" x2="180" y2="250" /><line x1="240" y1="0" x2="240" y2="250" />
+            <line x1="300" y1="0" x2="300" y2="250" /><line x1="360" y1="0" x2="360" y2="250" />
+            <line x1="420" y1="0" x2="420" y2="250" /><line x1="480" y1="0" x2="480" y2="250" />
+            <line x1="540" y1="0" x2="540" y2="250" /><line x1="600" y1="0" x2="600" y2="250" />
+            <line x1="660" y1="0" x2="660" y2="250" /><line x1="720" y1="0" x2="720" y2="250" />
+            <line x1="780" y1="0" x2="780" y2="250" /><line x1="840" y1="0" x2="840" y2="250" />
+          </g>
+          <!-- Wooden Roof Beam & Woven Tapestry -->
+          <rect x="0" y="0" width="900" height="44" class="c-wood-dark" />
+          <rect x="0" y="44" width="900" height="10" class="c-amis-red" />
+          <!-- Window showing misty mountain outside -->
+          <rect x="355" y="72" width="190" height="115" rx="8" fill="url(#sky-grad)" class="c-pencil-outline" />
+          <path d="M357,160 Q415,120 465,148 Q510,115 543,152 L543,185 L357,185 Z" class="c-mtn-mid" />
+          <line x1="450" y1="72" x2="450" y2="187" class="c-pencil-outline" />
+          <line x1="355" y1="130" x2="545" y2="130" class="c-pencil-outline" />
+          <!-- Hanging Golden Millet Bundles -->
+          <g transform="translate(110,48)">
+            <line x1="0" y1="0" x2="0" y2="24" class="c-pencil-outline" />
+            <ellipse cx="-8" cy="40" rx="7" ry="18" class="c-amber c-pencil-thin" />
+            <ellipse cx="0" cy="44" rx="7" ry="20" class="c-gold c-pencil-thin" />
+            <ellipse cx="8" cy="40" rx="7" ry="18" class="c-amber c-pencil-thin" />
+          </g>
+          <g transform="translate(780,48)">
+            <line x1="0" y1="0" x2="0" y2="24" class="c-pencil-outline" />
+            <ellipse cx="-8" cy="40" rx="7" ry="18" class="c-amber c-pencil-thin" />
+            <ellipse cx="0" cy="44" rx="7" ry="20" class="c-gold c-pencil-thin" />
+            <ellipse cx="8" cy="40" rx="7" ry="18" class="c-amber c-pencil-thin" />
+          </g>
+          <!-- Wooden Floor & Workshop Counter -->
+          <rect x="0" y="248" width="900" height="72" class="c-wood-light" />
+          <rect x="460" y="198" width="380" height="62" rx="6" class="c-wood-mid c-pencil-outline" />
+          <rect x="452" y="190" width="396" height="14" rx="4" class="c-wood-dark c-pencil-outline" />
+          <!-- Woven Cloth Runner on Counter -->
+          <polygon points="560,190 650,190 660,248 550,248" class="c-amis-red c-pencil-thin" />
+          <polygon points="605,204 622,220 605,236 588,220" class="c-amis-ivory" />
+          <polygon points="605,210 615,220 605,230 595,220" class="c-amis-black" />
+          <rect width="900" height="320" fill="url(#pencil-hatch)" />
+        `;
+      }
+
+      // 5 Progressive Sacred Mountain-Forest Battle Scenes
+      let skyHtml = `<rect width="900" height="320" fill="url(#sky-grad)" />`;
+      if (sceneKey === `cloud` || sceneKey === `sacred`) {
+        skyHtml = `
+          <rect width="900" height="320" fill="var(--mist-sacred-mid)" />
+          <ellipse cx="450" cy="110" rx="420" ry="150" fill="var(--spirit-gold-soft)" fill-opacity="0.35" />
+          <circle cx="450" cy="118" r="56" class="c-amber" fill-opacity="0.72" />
+        `;
+      } else {
+        skyHtml += `<circle cx="710" cy="72" r="34" class="c-amber" fill-opacity="0.65" />`;
+      }
+
+      let farHills = `
+        <path d="M0,210 Q160,120 330,185 Q520,105 700,175 Q810,130 900,170 L900,320 L0,320 Z" class="c-mtn-far" />
+        <path d="M0,235 Q210,165 420,215 Q630,150 900,220 L900,320 L0,320 Z" class="c-mtn-mid" />
+      `;
+
+      let stageDetail = ``;
+      if (sceneKey === `bamboo`) {
+        stageDetail = `
+          <g class="c-bamboo-green c-pencil-thin">
+            <rect x="70" y="30" width="12" height="230" rx="4" />
+            <rect x="95" y="55" width="10" height="205" rx="4" />
+            <rect x="780" y="25" width="14" height="235" rx="4" />
+            <rect x="812" y="65" width="10" height="195" rx="4" />
+            <ellipse cx="62" cy="70" rx="18" ry="5" transform="rotate(-20 62 70)" />
+            <ellipse cx="92" cy="95" rx="20" ry="5" transform="rotate(18 92 95)" />
+            <ellipse cx="775" cy="80" rx="22" ry="6" transform="rotate(-15 775 80)" />
+          </g>
+        `;
+      } else if (sceneKey === `creek`) {
+        stageDetail = `
+          <path d="M0,256 Q280,238 480,258 Q700,275 900,248 L900,320 L0,320 Z" class="c-creek" />
+          <path d="M120,275 Q220,268 310,278" fill="none" stroke="var(--creek-foam)" stroke-width="4" stroke-linecap="round" />
+          <path d="M520,282 Q630,274 740,285" fill="none" stroke="var(--creek-foam)" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="685" cy="248" rx="75" ry="18" class="c-mtn-far c-pencil-thin" />
+        `;
+      } else if (sceneKey === `forest`) {
+        stageDetail = `
+          <g class="c-wood-dark" opacity="0.72">
+            <rect x="52" y="0" width="38" height="260" />
+            <rect x="804" y="0" width="44" height="260" />
+            <rect x="395" y="40" width="26" height="220" opacity="0.45" />
+          </g>
+          <ellipse cx="260" cy="205" rx="190" ry="26" class="c-amis-ivory" opacity="0.38" />
+          <ellipse cx="660" cy="195" rx="210" ry="28" class="c-amis-ivory" opacity="0.38" />
+        `;
+      } else if (sceneKey === `cloud`) {
+        stageDetail = `
+          <path d="M0,235 Q150,205 290,232 Q450,200 620,234 Q780,205 900,235 L900,275 L0,275 Z" class="c-amis-ivory" opacity="0.75" />
+          <!-- Sacred Giant Tree Silhouette -->
+          <path d="M405,250 Q420,160 415,40 L485,40 Q480,160 495,250 Z" class="c-wood-dark" opacity="0.55" />
+        `;
+      } else if (sceneKey === `sacred`) {
+        stageDetail = `
+          <!-- Sacred Ancestral Eye Halo & Stone Altar -->
+          <g transform="translate(450, 128)" opacity="0.88">
+            <polygon points="0,-82 82,0 0,82 -82,0" fill="none" stroke="var(--spirit-gold-soft)" stroke-width="4" />
+            <polygon points="0,-62 62,0 0,62 -62,0" fill="none" stroke="var(--amis-red)" stroke-width="3" />
+          </g>
+          <rect x="520" y="238" width="260" height="24" rx="4" class="c-mtn-near c-pencil-outline" />
+        `;
+      }
+
+      const foreground = `
+        <path d="M0,248 Q240,232 460,248 Q700,264 900,240 L900,320 L0,320 Z" class="c-meadow c-pencil-thin" />
+        <path d="M0,274 Q320,262 620,278 Q780,285 900,270 L900,320 L0,320 Z" class="c-moss" />
+        <rect width="900" height="320" fill="url(#pencil-hatch)" />
+      `;
+
+      return skyHtml + farHills + stageDetail + foreground;
+    }
+
+    function renderHeroSVG(weapon, crystalCount) {
+      const crystalAura = crystalCount > 0
+        ? `<circle cx="195" cy="185" r="66" fill="var(--spirit-gold-soft)" fill-opacity="0.35" stroke="var(--spirit-amber)" stroke-width="2" stroke-dasharray="6 5" />`
+        : ``;
+
+      const weaponSvg = weapon === `flute`
+        ? `
+          <!-- Decorated Bamboo Hunting Flute -->
+          <g transform="translate(226, 174) rotate(-18)">
+            <rect x="0" y="0" width="58" height="9" rx="4" class="c-bamboo-light c-pencil-thin" />
+            <circle cx="16" cy="4.5" r="1.6" class="c-amis-black" />
+            <circle cx="28" cy="4.5" r="1.6" class="c-amis-black" />
+            <circle cx="40" cy="4.5" r="1.6" class="c-amis-black" />
+            <rect x="46" y="0" width="6" height="9" class="c-amis-red" />
+          </g>
+        `
+        : `
+          <!-- Carved Wooden Hunting Bow & Feathered Arrow -->
+          <g transform="translate(224, 146)">
+            <path d="M12,0 Q42,42 12,84" fill="none" stroke="var(--wood-dark)" stroke-width="5" stroke-linecap="round" />
+            <line x1="12" y1="2" x2="12" y2="82" stroke="var(--amis-ivory)" stroke-width="1.8" />
+            <line x1="-6" y1="42" x2="54" y2="42" stroke="var(--wood-mid)" stroke-width="3" stroke-linecap="round" />
+            <polygon points="58,42 46,36 46,48" class="c-amis-ivory c-pencil-thin" />
+            <polygon points="-6,42 -14,37 -10,42 -14,47" class="c-amis-red" />
+          </g>
+        `;
+
+      return `
+        <g transform="translate(15, 16)">
+          ${crystalAura}
+          <!-- Shadow -->
+          <ellipse cx="190" cy="256" rx="46" ry="11" fill="var(--mountain-near)" fill-opacity="0.35" />
+          <!-- Legs -->
+          <rect x="172" y="218" width="12" height="34" rx="5" class="c-skin c-pencil-outline" />
+          <rect x="196" y="218" width="12" height="34" rx="5" class="c-skin c-pencil-outline" />
+          <!-- Woven Kilt (Vuduy) -->
+          <polygon points="164,190 216,190 222,226 158,226" class="c-amis-black c-pencil-outline" />
+          <rect x="160" y="214" width="60" height="7" class="c-amis-red" />
+          <polygon points="190,196 200,206 190,216 180,206" class="c-amis-ivory" />
+          <!-- Traditional Red-White-Black Woven Vest -->
+          <rect x="165" y="146" width="50" height="46" rx="8" class="c-amis-red c-pencil-outline" />
+          <rect x="173" y="146" width="34" height="46" class="c-amis-ivory c-pencil-thin" />
+          <polygon points="190,154 202,169 190,184 178,169" class="c-amis-black" />
+          <polygon points="190,160 197,169 190,178 183,169" class="c-amis-red" />
+          <!-- Glass Bead Necklace (琉璃珠飾品) -->
+          <circle cx="177" cy="148" r="4.5" class="c-bead-teal c-pencil-thin" />
+          <circle cx="185" cy="152" r="5" class="c-amber c-pencil-thin" />
+          <circle cx="195" cy="152" r="5" class="c-amis-red c-pencil-thin" />
+          <circle cx="203" cy="148" r="4.5" class="c-bead-blue c-pencil-thin" />
+          <!-- Arms -->
+          <path d="M166,154 Q148,170 156,186" fill="none" stroke="var(--skin-warm)" stroke-width="11" stroke-linecap="round" />
+          <path d="M214,154 Q230,168 230,182" fill="none" stroke="var(--skin-warm)" stroke-width="11" stroke-linecap="round" />
+          <!-- Head & Expressive Face -->
+          <circle cx="190" cy="116" r="29" class="c-skin c-pencil-outline" />
+          <!-- Hair -->
+          <path d="M161,114 Q162,84 190,84 Q218,84 219,114 Q205,98 190,102 Q175,98 161,114 Z" class="c-amis-black c-pencil-thin" />
+          <!-- Determined Friendly Eyes -->
+          <circle cx="181" cy="118" r="3.4" class="c-amis-black" />
+          <circle cx="201" cy="118" r="3.4" class="c-amis-black" />
+          <circle cx="182" cy="117" r="1.2" class="c-amis-ivory" />
+          <circle cx="202" cy="117" r="1.2" class="c-amis-ivory" />
+          <!-- Rosy Cheeks & Brave Smile -->
+          <ellipse cx="173" cy="124" rx="4.5" ry="2.6" class="c-amis-red" opacity="0.45" />
+          <ellipse cx="208" cy="124" rx="4.5" ry="2.6" class="c-amis-red" opacity="0.45" />
+          <path d="M184,129 Q191,135 198,129" fill="none" stroke="var(--pencil-stroke)" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Woven Headband (Tuper) + Tall Feathers & Pom-Poms -->
+          <rect x="160" y="92" width="60" height="12" rx="4" class="c-amis-red c-pencil-outline" />
+          <polygon points="190,93 196,98 190,103 184,98" class="c-amis-ivory" />
+          <path d="M180,92 Q166,54 176,42 Q190,62 186,92 Z" class="c-amis-ivory c-pencil-outline" />
+          <path d="M196,92 Q208,52 216,46 Q216,70 202,92 Z" class="c-amis-ivory c-pencil-outline" />
+          <path d="M174,56 L180,56" stroke="var(--amis-black)" stroke-width="3" />
+          <circle cx="163" cy="98" r="5" class="c-amis-ivory c-pencil-thin" />
+          <circle cx="217" cy="98" r="5" class="c-amis-red c-pencil-thin" />
+          ${weaponSvg}
+        </g>
+      `;
+    }
+
+    function renderBeastSVG(stageId) {
+      if (stageId === 1) {
+        // 1. 台灣山豬 (Taiwan Wild Boar)
+        return `
+          <g class="anim-beast-float" transform="translate(560, 118)">
+            <ellipse cx="115" cy="144" rx="76" ry="14" fill="var(--mountain-near)" fill-opacity="0.35" />
+            <!-- Spiky Dorsal Mane -->
+            <polygon points="90,26 105,6 118,22 135,2 148,22 166,8 175,30" class="c-amis-black c-pencil-thin" />
+            <!-- Legs -->
+            <rect x="75" y="108" width="16" height="34" rx="6" class="c-wood-dark c-pencil-outline" />
+            <rect x="145" y="108" width="16" height="34" rx="6" class="c-wood-dark c-pencil-outline" />
+            <!-- Sturdy Body -->
+            <ellipse cx="122" cy="80" rx="72" ry="48" fill="var(--beast-boar)" class="c-pencil-outline" />
+            <ellipse cx="132" cy="76" rx="44" ry="30" fill="var(--beast-boar-light)" opacity="0.55" />
+            <!-- Ear & Snout -->
+            <ellipse cx="78" cy="40" rx="12" ry="18" transform="rotate(-24 78 40)" fill="var(--beast-boar)" class="c-pencil-outline" />
+            <ellipse cx="44" cy="86" rx="22" ry="18" class="c-skin-shadow c-pencil-outline" />
+            <circle cx="38" cy="84" r="3.5" class="c-amis-black" />
+            <circle cx="50" cy="84" r="3.5" class="c-amis-black" />
+            <!-- Proud Curved Ivory Tusks -->
+            <path d="M52,96 Q28,92 30,68 Q40,84 58,86 Z" class="c-amis-ivory c-pencil-outline" />
+            <!-- Fierce Cute Eye -->
+            <circle cx="72" cy="64" r="6" class="c-amis-ivory c-pencil-thin" />
+            <circle cx="71" cy="64" r="3.2" class="c-amis-black" />
+            <line x1="62" y1="54" x2="80" y2="59" stroke="var(--pencil-stroke)" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Curling Tail -->
+            <path d="M192,70 Q212,56 206,76" fill="none" stroke="var(--pencil-stroke)" stroke-width="3" stroke-linecap="round" />
+          </g>
+        `;
+      }
+      if (stageId === 2) {
+        // 2. 百步蛇 (Hundred-Pacer Snake with Sacred Diamond Back)
+        return `
+          <g class="anim-beast-float" transform="translate(555, 96)">
+            <ellipse cx="115" cy="166" rx="82" ry="14" fill="var(--mountain-near)" fill-opacity="0.35" />
+            <!-- Coiled Body -->
+            <ellipse cx="120" cy="142" rx="74" ry="22" fill="var(--beast-snake)" class="c-pencil-outline" />
+            <ellipse cx="120" cy="114" rx="58" ry="20" fill="var(--beast-snake-gold)" class="c-pencil-outline" />
+            <path d="M96,112 Q84,54 68,48 Q50,48 48,74 Q54,96 86,96" fill="var(--beast-snake)" class="c-pencil-outline" />
+            <!-- Iconic Diamond Patterns -->
+            <polygon points="78,130 92,142 78,154 64,142" class="c-amis-black" />
+            <polygon points="120,130 134,142 120,154 106,142" class="c-amis-black" />
+            <polygon points="162,130 176,142 162,154 148,142" class="c-amis-black" />
+            <polygon points="105,104 118,114 105,124 92,114" class="c-amis-black" />
+            <polygon points="142,104 155,114 142,124 129,114" class="c-amis-black" />
+            <!-- Triangular Guardian Head -->
+            <polygon points="32,62 64,42 82,66 56,82" fill="var(--beast-snake-gold)" class="c-pencil-outline" />
+            <circle cx="54" cy="59" r="5" class="c-amber c-pencil-thin" />
+            <line x1="54" y1="55" x2="54" y2="63" stroke="var(--amis-black)" stroke-width="2" />
+            <path d="M32,68 L18,74 M24,71 L18,66" stroke="var(--amis-red)" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+        `;
+      }
+      if (stageId === 3) {
+        // 3. 台灣黑熊 (Formosan Black Bear with White V Crescent)
+        return `
+          <g class="anim-beast-float" transform="translate(555, 76)">
+            <ellipse cx="115" cy="186" rx="74" ry="14" fill="var(--mountain-near)" fill-opacity="0.35" />
+            <!-- Fluffy Ears -->
+            <circle cx="76" cy="34" r="16" fill="var(--beast-bear)" class="c-pencil-outline" />
+            <circle cx="152" cy="34" r="16" fill="var(--beast-bear)" class="c-pencil-outline" />
+            <circle cx="76" cy="34" r="7" class="c-skin-shadow" />
+            <circle cx="152" cy="34" r="7" class="c-skin-shadow" />
+            <!-- Mighty Body -->
+            <ellipse cx="114" cy="128" rx="64" ry="58" fill="var(--beast-bear)" class="c-pencil-outline" />
+            <!-- Iconic Cream-White V Crescent on Chest -->
+            <path d="M78,104 Q114,142 150,104 L142,118 Q114,158 86,118 Z" class="c-amis-ivory" />
+            <!-- Raised Friendly-Mighty Paws -->
+            <ellipse cx="54" cy="108" rx="18" ry="24" transform="rotate(24 54 108)" fill="var(--beast-bear-fur)" class="c-pencil-outline" />
+            <ellipse cx="174" cy="116" rx="18" ry="24" transform="rotate(-20 174 116)" fill="var(--beast-bear-fur)" class="c-pencil-outline" />
+            <!-- Head & Snout -->
+            <circle cx="114" cy="64" r="40" fill="var(--beast-bear)" class="c-pencil-outline" />
+            <ellipse cx="114" cy="76" rx="18" ry="13" class="c-skin-shadow c-pencil-thin" />
+            <ellipse cx="114" cy="71" rx="7" ry="5" class="c-amis-black" />
+            <!-- Amber Eyes -->
+            <circle cx="96" cy="58" r="5" class="c-amis-ivory" />
+            <circle cx="132" cy="58" r="5" class="c-amis-ivory" />
+            <circle cx="95" cy="58" r="2.8" class="c-amis-black" />
+            <circle cx="131" cy="58" r="2.8" class="c-amis-black" />
+          </g>
+        `;
+      }
+      if (stageId === 4) {
+        // 4. 台灣雲豹 (Formosan Clouded Leopard)
+        return `
+          <g class="anim-beast-float" transform="translate(545, 92)">
+            <ellipse cx="122" cy="170" rx="84" ry="14" fill="var(--mountain-near)" fill-opacity="0.35" />
+            <!-- Long Curling Tail -->
+            <path d="M178,124 Q245,108 238,54 Q230,36 212,50" fill="none" stroke="var(--beast-leopard)" stroke-width="18" stroke-linecap="round" />
+            <path d="M178,124 Q245,108 238,54 Q230,36 212,50" fill="none" stroke="var(--pencil-stroke)" stroke-width="2" stroke-linecap="round" />
+            <!-- Agile Legs -->
+            <rect x="64" y="114" width="16" height="50" rx="7" fill="var(--beast-leopard)" class="c-pencil-outline" />
+            <rect x="148" y="114" width="16" height="50" rx="7" fill="var(--beast-leopard)" class="c-pencil-outline" />
+            <!-- Sleek Body -->
+            <ellipse cx="118" cy="106" rx="68" ry="38" fill="var(--beast-leopard)" class="c-pencil-outline" />
+            <!-- Cloud-shaped Rosette Markings -->
+            <path d="M88,92 Q104,80 112,96 Q102,110 88,104 Z" fill="var(--beast-leopard-spot)" opacity="0.72" />
+            <path d="M126,90 Q144,82 150,98 Q138,112 126,104 Z" fill="var(--beast-leopard-spot)" opacity="0.72" />
+            <path d="M108,114 Q122,108 128,122 Q114,132 106,122 Z" fill="var(--beast-leopard-spot)" opacity="0.72" />
+            <!-- Head -->
+            <polygon points="44,44 58,24 68,44" fill="var(--beast-leopard)" class="c-pencil-outline" />
+            <polygon points="78,44 92,24 98,46" fill="var(--beast-leopard)" class="c-pencil-outline" />
+            <circle cx="70" cy="68" r="32" fill="var(--beast-leopard)" class="c-pencil-outline" />
+            <ellipse cx="62" cy="78" rx="14" ry="10" class="c-amis-ivory c-pencil-thin" />
+            <polygon points="56,74 64,74 60,79" class="c-amis-red" />
+            <!-- Piercing Teal-Gold Eyes -->
+            <circle cx="56" cy="62" r="5.5" class="c-bead-teal c-pencil-thin" />
+            <circle cx="80" cy="62" r="5.5" class="c-bead-teal c-pencil-thin" />
+            <circle cx="55" cy="62" r="2.2" class="c-amis-black" />
+            <circle cx="79" cy="62" r="2.2" class="c-amis-black" />
+          </g>
+        `;
+      }
+      // 5. 祖靈試煉守護神 (Sacred Ancestral Guardian Chimera)
+      return `
+        <g class="anim-beast-float" transform="translate(530, 50)">
+          <!-- Sacred Halo -->
+          <circle cx="135" cy="95" r="78" fill="var(--beast-spirit-glow)" fill-opacity="0.28" stroke="var(--spirit-gold)" stroke-width="2.5" stroke-dasharray="8 6" />
+          <ellipse cx="135" cy="212" rx="86" ry="14" fill="var(--mountain-near)" fill-opacity="0.4" />
+          <!-- Spirit Wings / Sacred Plumage -->
+          <path d="M135,96 Q196,42 238,76 Q216,120 164,132 Z" class="c-amis-ivory c-pencil-outline" />
+          <path d="M135,96 Q74,42 32,76 Q54,120 106,132 Z" class="c-amis-ivory c-pencil-outline" />
+          <path d="M210,74 L196,92 M224,84 L204,102" stroke="var(--amis-red)" stroke-width="4" stroke-linecap="round" />
+          <path d="M60,74 L74,92 M46,84 L66,102" stroke="var(--amis-red)" stroke-width="4" stroke-linecap="round" />
+          <!-- Guardian Body -->
+          <ellipse cx="135" cy="148" rx="52" ry="50" fill="var(--beast-spirit)" class="c-pencil-outline" />
+          <!-- Sacred Woven Chest Shield -->
+          <polygon points="135,112 164,148 135,184 106,148" class="c-amis-red c-pencil-outline" />
+          <polygon points="135,126 152,148 135,170 118,148" class="c-amis-ivory" />
+          <polygon points="135,136 144,148 135,160 126,148" class="c-amis-black" />
+          <!-- Majestic Crowned Antlers -->
+          <path d="M112,56 Q90,22 72,28 M96,38 Q104,16 112,24" fill="none" stroke="var(--spirit-gold)" stroke-width="5" stroke-linecap="round" />
+          <path d="M158,56 Q180,22 198,28 M174,38 Q166,16 158,24" fill="none" stroke="var(--spirit-gold)" stroke-width="5" stroke-linecap="round" />
+          <!-- Guardian Head -->
+          <circle cx="135" cy="84" r="36" fill="var(--beast-spirit)" class="c-pencil-outline" />
+          <!-- Forehead Ancestral Eye Diamond -->
+          <polygon points="135,54 145,66 135,78 125,66" class="c-amber c-pencil-thin" />
+          <circle cx="135" cy="66" r="3" class="c-amis-red" />
+          <!-- Glowing Serene Eyes -->
+          <ellipse cx="118" cy="88" rx="6" ry="4" class="c-amber" />
+          <ellipse cx="152" cy="88" rx="6" ry="4" class="c-amber" />
+          <circle cx="118" cy="88" r="2.2" class="c-amis-black" />
+          <circle cx="152" cy="88" r="2.2" class="c-amis-black" />
+        </g>
+      `;
+    }
+
+    function renderShopKeeperSVG() {
+      return `
+        <g transform="translate(590, 92)">
+          <!-- Friendly Tribal Elder Craftsman -->
+          <ellipse cx="72" cy="144" rx="44" ry="10" fill="var(--wood-dark)" fill-opacity="0.28" />
+          <rect x="44" y="66" width="56" height="58" rx="10" class="c-amis-black c-pencil-outline" />
+          <rect x="54" y="66" width="36" height="58" class="c-amis-red c-pencil-thin" />
+          <polygon points="72,76 82,88 72,100 62,88" class="c-amis-ivory" />
+          <circle cx="72" cy="40" r="26" class="c-skin c-pencil-outline" />
+          <path d="M46,38 Q48,14 72,14 Q96,14 98,38 Q84,26 72,28 Q60,26 46,38 Z" class="c-amis-ivory c-pencil-thin" />
+          <rect x="44" y="20" width="56" height="10" rx="3" class="c-amis-red c-pencil-outline" />
+          <!-- Smiling Elder Eyes & Beard -->
+          <path d="M58,40 Q62,36 66,40" fill="none" stroke="var(--pencil-stroke)" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M78,40 Q82,36 86,40" fill="none" stroke="var(--pencil-stroke)" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M62,50 Q72,58 82,50" fill="none" stroke="var(--pencil-stroke)" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+      `;
+    }
+
+    function renderShopItemIconSVG(iconKey) {
+      if (iconKey === `potion`) {
+        return `
+          <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="14" y="10" width="20" height="30" rx="4" class="c-bamboo-green c-pencil-outline" />
+            <rect x="12" y="7" width="24" height="6" rx="2" class="c-wood-mid c-pencil-thin" />
+            <rect x="14" y="22" width="20" height="6" class="c-amis-red c-pencil-thin" />
+            <circle cx="37" cy="14" r="4" class="c-creek c-pencil-thin" />
+            <circle cx="40" cy="22" r="2.5" class="c-creek" />
+          </svg>
+        `;
+      }
+      if (iconKey === `crystal`) {
+        return `
+          <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="16" class="c-bead-teal c-pencil-outline" />
+            <polygon points="24,10 36,24 24,38 12,24" class="c-amber c-pencil-thin" />
+            <polygon points="24,16 30,24 24,32 18,24" class="c-amis-red" />
+            <circle cx="24" cy="24" r="3" class="c-amis-ivory" />
+          </svg>
+        `;
+      }
+      return `
+        <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M12,38 Q16,12 36,8 Q34,26 16,38 Z" class="c-amis-ivory c-pencil-outline" />
+          <line x1="11" y1="39" x2="34" y2="10" stroke="var(--wood-dark)" stroke-width="2" />
+          <path d="M24,14 L29,18 M20,20 L25,24" stroke="var(--amis-black)" stroke-width="2.5" />
+          <rect x="10" y="32" width="12" height="7" rx="2" class="c-amis-red c-pencil-thin" />
+        </svg>
+      `;
+    }
+
+    function triggerCombatFX(kind) {
+      const fx = document.getElementById(`svg-fx-layer`);
+      const heroLayer = document.getElementById(`svg-hero-layer`);
+      const beastLayer = document.getElementById(`svg-beast-layer`);
+      if (!fx) return;
+
+      if (kind === `arrow`) {
+        fx.innerHTML = `
+          <g>
+            <line x1="255" y1="185" x2="555" y2="155" stroke="var(--spirit-gold)" stroke-width="4" stroke-dasharray="10 6" />
+            <polygon points="575,152 548,142 552,164" class="c-amis-ivory c-pencil-outline" />
+            <polygon points="585,150 612,126 598,152 616,174 585,158" class="c-amber" />
+          </g>
+        `;
+        if (heroLayer) heroLayer.classList.add(`anim-hero-lunge`);
+        if (beastLayer) beastLayer.classList.add(`anim-beast-hit`);
+      } else if (kind === `flute`) {
+        fx.innerHTML = `
+          <g fill="none" stroke-linecap="round">
+            <path d="M275,175 Q360,120 440,170 T580,155" stroke="var(--bead-teal)" stroke-width="4" />
+            <path d="M285,190 Q370,145 450,185 T575,172" stroke="var(--spirit-gold)" stroke-width="3" />
+            <circle cx="585" cy="160" r="24" fill="var(--spirit-gold-soft)" fill-opacity="0.65" stroke="var(--bead-teal)" stroke-width="2.5" />
+          </g>
+        `;
+        if (heroLayer) heroLayer.classList.add(`anim-hero-lunge`);
+        if (beastLayer) beastLayer.classList.add(`anim-beast-hit`);
+      } else if (kind === `beast-hit`) {
+        fx.innerHTML = `
+          <g>
+            <path d="M560,165 Q410,140 245,178" fill="none" stroke="var(--amis-crimson)" stroke-width="5" stroke-dasharray="12 6" />
+            <circle cx="220" cy="182" r="28" fill="var(--amis-crimson-soft)" fill-opacity="0.7" stroke="var(--amis-crimson)" stroke-width="2.5" />
+          </g>
+        `;
+        if (heroLayer) heroLayer.classList.add(`anim-hero-hurt`);
+      }
+
+      setTimeout(function () {
+        const fxNode = document.getElementById(`svg-fx-layer`);
+        const hNode = document.getElementById(`svg-hero-layer`);
+        const bNode = document.getElementById(`svg-beast-layer`);
+        if (fxNode) fxNode.innerHTML = ``;
+        if (hNode) {
+          hNode.classList.remove(`anim-hero-lunge`);
+          hNode.classList.remove(`anim-hero-hurt`);
+        }
+        if (bNode) bNode.classList.remove(`anim-beast-hit`);
+      }, 650);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById(`combat-toast`);
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add(`is-visible`);
+      setTimeout(function () {
+        const t = document.getElementById(`combat-toast`);
+        if (t) t.classList.remove(`is-visible`);
+      }, 1700);
+    }
+
+    // =========================================================================
+    // 6. Core Rendering & State Synchronization
+    // =========================================================================
+    function renderTrail() {
+      const container = document.getElementById(`trail-nodes`);
+      if (!container) return;
+      container.innerHTML = STAGES.map(function (st, idx) {
+        let cls = `trail-node`;
+        if (state.phase === `victory` || idx < state.stageIndex) {
+          cls += ` is-done`;
+        } else if (idx === state.stageIndex && state.phase !== `defeat`) {
+          cls += ` is-active`;
+        }
+        return `
+          <div class="${cls}">
+            <svg class="trail-diamond" viewBox="0 0 16 16" aria-hidden="true">
+              <polygon points="8,1 15,8 8,15 1,8" fill="currentColor" />
+            </svg>
+            <span>${st.id}. ${st.shortName}</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderHUD() {
+      const hpEl = document.getElementById(`hud-hp`);
+      const pctEl = document.getElementById(`hud-hp-pct`);
+      const barEl = document.getElementById(`hud-hp-bar`);
+      const beadsEl = document.getElementById(`hud-beads`);
+      const atkEl = document.getElementById(`hud-atk`);
+      const comboEl = document.getElementById(`hud-combo`);
+      const potEl = document.getElementById(`bag-potions`);
+      const charmEl = document.getElementById(`bag-charms`);
+      const crysEl = document.getElementById(`hud-crystal-note`);
+      const usePotBtn = document.getElementById(`use-potion-btn`);
+      const wArrow = document.getElementById(`weapon-arrow`);
+      const wFlute = document.getElementById(`weapon-flute`);
+
+      const currentAtk = state.baseAtk + state.crystalCount * 10;
+      const pct = Math.max(0, Math.round((state.heroHp / state.heroMaxHp) * 100));
+
+      if (hpEl) hpEl.textContent = String(state.heroHp);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) {
+        barEl.style.width = `${pct}%`;
+        barEl.classList.remove(`is-warning`, `is-danger`);
+        if (pct <= 30) barEl.classList.add(`is-danger`);
+        else if (pct <= 60) barEl.classList.add(`is-warning`);
+      }
+      if (beadsEl) beadsEl.textContent = String(state.beads);
+      if (atkEl) atkEl.textContent = String(currentAtk);
+      if (comboEl) comboEl.textContent = `連擊 ${state.combo}`;
+      if (potEl) potEl.textContent = String(state.potions);
+      if (charmEl) charmEl.textContent = String(state.charms);
+      if (crysEl) crysEl.textContent = `琉璃珠 +${state.crystalCount * 10}`;
+      if (usePotBtn) {
+        usePotBtn.disabled = state.potions <= 0 || state.heroHp >= state.heroMaxHp || (state.phase !== `battle` && state.phase !== `shop`);
+      }
+      if (wArrow) wArrow.classList.toggle(`is-selected`, state.weapon === `arrow`);
+      if (wFlute) wFlute.classList.toggle(`is-selected`, state.weapon === `flute`);
+    }
+
+    function renderScene() {
+      const stage = STAGES[state.stageIndex] || STAGES[0];
+      const bg = document.getElementById(`svg-bg-layer`);
+      const hero = document.getElementById(`svg-hero-layer`);
+      const beast = document.getElementById(`svg-beast-layer`);
+      const sTitle = document.getElementById(`scene-title`);
+      const sSub = document.getElementById(`scene-sub`);
+      const beastBox = document.getElementById(`beast-status-box`);
+      const bName = document.getElementById(`beast-name-tag`);
+      const bText = document.getElementById(`beast-hp-text`);
+      const bBar = document.getElementById(`beast-hp-bar`);
+
+      if (state.phase === `shop`) {
+        if (bg) bg.innerHTML = renderBackgroundSVG(`shop`);
+        if (hero) hero.innerHTML = renderHeroSVG(state.weapon, state.crystalCount);
+        if (beast) beast.innerHTML = renderShopKeeperSVG();
+        if (sTitle) sTitle.textContent = `部落工坊（木造竹編商店）`;
+        if (sSub) sSub.textContent = `長老工匠為小勇士準備補給道具`;
+        if (beastBox) beastBox.classList.add(`hidden`);
+        return;
+      }
+
+      if (beastBox) beastBox.classList.remove(`hidden`);
+      if (bg) bg.innerHTML = renderBackgroundSVG(stage.sceneKey);
+      if (hero) hero.innerHTML = renderHeroSVG(state.weapon, state.crystalCount);
+      if (beast) beast.innerHTML = renderBeastSVG(stage.id);
+
+      if (state.phase === `victory`) {
+        if (sTitle) sTitle.textContent = `試煉圓滿完成・榮耀歸來`;
+        if (sSub) sSub.textContent = `五位神獸齊聲祝賀部落大勇士`;
+        if (beastBox) beastBox.classList.add(`hidden`);
+        return;
+      }
+
+      if (state.phase === `defeat`) {
+        if (sTitle) sTitle.textContent = `勇士營火休養中`;
+        if (sSub) sSub.textContent = `休息片刻，準備再次挑戰 ${stage.beastName}`;
+      } else {
+        if (sTitle) sTitle.textContent = stage.title;
+        if (sSub) sSub.textContent = `守護神獸：${stage.beastName}（攻擊力 ${stage.atk}）`;
+      }
+
+      if (bName) bName.textContent = stage.beastName;
+      if (bText) bText.textContent = `${Math.max(0, state.beastHp)} / ${stage.maxHp}`;
+      if (bBar) {
+        const bpct = Math.max(0, Math.round((state.beastHp / stage.maxHp) * 100));
+        bBar.style.width = `${bpct}%`;
+      }
+    }
+
+    function renderStageBody() {
+      const body = document.getElementById(`stage-body`);
+      if (!body) return;
+
+      if (state.phase === `battle`) {
+        if (!state.currentQuestion) drawNextQuestion();
+        const q = state.currentQuestion;
+        const stage = STAGES[state.stageIndex];
+        const labels = [`A`, `B`, `C`, `D`];
+
+        const optionsHtml = q.options.map(function (opt, idx) {
+          let cls = `option-btn`;
+          if (state.awaitingNext) {
+            if (opt === q.answer) cls += ` is-correct`;
+            else if (opt === q.chosen) cls += ` is-wrong`;
+          }
+          const safeOpt = escapeHtml(opt);
+          return `
+            <button type="button" class="${cls}" ${state.awaitingNext ? `disabled` : ``} onclick="submitAnswer(${idx})">
+              <span class="option-key">${labels[idx]}</span>
+              <span>${safeOpt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (state.awaitingNext && state.lastFeedback) {
+          const fb = state.lastFeedback;
+          feedbackHtml = `
+            <div class="feedback-box ${fb.isCorrect ? `` : `is-wrong`}">
+              <div class="feedback-text">
+                <strong>${escapeHtml(fb.title)}</strong>
+                <div>${escapeHtml(fb.detail)}</div>
+              </div>
+              <button type="button" id="btn-next-turn" class="btn ${fb.isCorrect ? `btn-primary` : `btn-crimson`}" onclick="advanceBattle()">
+                ${escapeHtml(fb.nextLabel)}
+              </button>
+            </div>
+          `;
+        }
+
+        body.innerHTML = `
+          <div class="question-meta">
+            <span class="tag-pill">${escapeHtml(stage.shortName)}試煉｜第 ${state.totalAnswered + (state.awaitingNext ? 0 : 1)} 題挑戰</span>
+            <span class="tag-pill is-green">答對造成 ${state.baseAtk + state.crystalCount * 10} 傷害・答錯扣 ${stage.atk} HP</span>
+          </div>
+          <p class="question-prompt">${escapeHtml(q.q)}</p>
+          <div class="options-grid">${optionsHtml}</div>
+          ${feedbackHtml}
+        `;
+        return;
+      }
+
+      if (state.phase === `shop`) {
+        const nextStage = STAGES[state.stageIndex + 1];
+        const cardsHtml = SHOP_ITEMS.map(function (item) {
+          const canAfford = state.beads >= item.price;
+          return `
+            <article class="shop-card">
+              <div class="shop-card-head">
+                <div class="item-icon-box">${renderShopItemIconSVG(item.iconKey)}</div>
+                <div>
+                  <h3>${escapeHtml(item.name)}</h3>
+                  <div class="shop-price">${item.price} 貝珠｜${escapeHtml(item.subtitle)}</div>
+                </div>
+              </div>
+              <p class="shop-desc">${escapeHtml(item.desc)}</p>
+              <button type="button" class="btn btn-primary" ${canAfford ? `` : `disabled`} onclick="buyShopItem('${item.id}')">
+                ${canAfford ? `購買（${item.price} 貝珠）` : `貝珠不足`}
+              </button>
+            </article>
+          `;
+        }).join(``);
+
+        body.innerHTML = `
+          <div class="question-meta">
+            <span class="tag-pill is-green">恭喜擊敗 ${escapeHtml(STAGES[state.stageIndex].beastName)}！獲得過關獎勵</span>
+            <span class="tag-pill">目前擁有：${state.beads} 貝珠</span>
+          </div>
+          <p class="question-prompt">歡迎來到溫暖的部落工坊！挑幾件祈福道具，準備迎接「${escapeHtml(nextStage.beastName)}」吧。</p>
+          <div class="shop-grid">${cardsHtml}</div>
+          <div style="display: flex; justify-content: flex-end; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-ochre" onclick="enterNextStage()">
+              出發前往下一關：${escapeHtml(nextStage.beastName)}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // Victory or Defeat Summary
+      const isWin = state.phase === `victory`;
+      const accuracy = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+      let rankTitle = `勤學小勇士`;
+      if (isWin && accuracy >= 90) rankTitle = `祖靈認證・部落大勇士`;
+      else if (isWin && accuracy >= 75) rankTitle = `山林神射手`;
+      else if (isWin) rankTitle = `勇敢守護者`;
+
+      const missedHtml = state.missedLog.length === 0
+        ? `<div class="feedback-box"><div class="feedback-text"><strong>太厲害了！本次挑戰完全零失誤！</strong><div>你已經熟練掌握了這些南勢阿美語詞彙。</div></div></div>`
+        : `
+          <div>
+            <h3 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">本次錯題複習單（共 ${state.missedLog.length} 題）</h3>
+            <div class="review-list">
+              ${state.missedLog.map(function (m) {
+                return `
+                  <div class="review-item">
+                    <span>${escapeHtml(m.q)}</span>
+                    <span class="tag-pill is-green">正確：${escapeHtml(m.answer)}</span>
+                  </div>
+                `;
+              }).join(``)}
+            </div>
+          </div>
+        `;
+
+      body.innerHTML = `
+        <div class="question-meta">
+          <span class="tag-pill ${isWin ? `is-green` : ``}">${isWin ? `試煉完全通關` : `試煉暫時止步`}</span>
+          <span class="tag-pill">稱號：${rankTitle}</span>
+        </div>
+        <p class="question-prompt">
+          ${isWin
+            ? `恭喜你完成五關神獸試煉！祖靈的榮耀光照著你，部落以你為榮。`
+            : `勇士在挑戰「${escapeHtml(STAGES[state.stageIndex].beastName)}」時體力耗盡了。再練習一次，一定能順利過關！`}
+        </p>
+        <div class="summary-stats">
+          <div class="stat-tile">
+            <div class="stat-tile-num">${state.totalCorrect} / ${state.totalAnswered}</div>
+            <div class="stat-tile-label">答對題數</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-num">${accuracy}%</div>
+            <div class="stat-tile-label">答題正確率</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-num">${state.maxCombo}</div>
+            <div class="stat-tile-label">最高連擊數</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-num">${state.masteredIds.length} / 50</div>
+            <div class="stat-tile-label">累積掌握單字</div>
+          </div>
+        </div>
+        ${missedHtml}
+        <div style="display: flex; justify-content: flex-end; gap: var(--space-sm); flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" onclick="restartAdventure()">
+            重新挑戰部落試煉
+          </button>
+        </div>
+      `;
+    }
+
+    function renderGlossary() {
+      const grid = document.getElementById(`glossary-grid`);
+      const countEl = document.getElementById(`mastered-count`);
+      const searchEl = document.getElementById(`glossary-search`);
+      if (!grid) return;
+
+      if (countEl) countEl.textContent = String(state.masteredIds.length);
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+
+      const filtered = QUESTION_BANK.filter(function (item) {
+        if (!query) return true;
+        return item.word.toLowerCase().includes(query) ||
+               item.zh.toLowerCase().includes(query) ||
+               item.q.toLowerCase().includes(query);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--on-surface-variant);">找不到符合「${escapeHtml(query)}」的詞彙，試試看清空搜尋條件。</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (item) {
+        const mastered = state.masteredIds.indexOf(item.id) !== -1;
+        return `
+          <div class="word-card ${mastered ? `is-mastered` : ``}">
+            <span class="word-amis">${escapeHtml(item.word)}</span>
+            <span class="word-zh">${escapeHtml(item.zh)}${mastered ? ` ✓` : ``}</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderAll() {
+      renderTrail();
+      renderHUD();
+      renderScene();
+      renderStageBody();
+      if (glossaryOpen) renderGlossary();
+    }
+
+    // =========================================================================
+    // 7. Interactive Handlers (Hoisted Function Declarations)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function submitAnswer(optIdx) {
+      if (state.phase !== `battle` || state.awaitingNext || !state.currentQuestion) return;
+      const q = state.currentQuestion;
+      const chosen = q.options[optIdx];
+      if (chosen === undefined) return;
+
+      const stage = STAGES[state.stageIndex];
+      const atk = state.baseAtk + state.crystalCount * 10;
+      q.chosen = chosen;
+      q.isCorrect = chosen === q.answer;
+      state.awaitingNext = true;
+      state.totalAnswered += 1;
+
+      if (q.isCorrect) {
+        state.totalCorrect += 1;
+        state.combo += 1;
+        if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+        if (state.masteredIds.indexOf(q.id) === -1) state.masteredIds.push(q.id);
+
+        const bonus = state.combo >= 3 ? 5 : 0;
+        const beadGain = 15 + bonus;
+        state.beads += beadGain;
+        state.beastHp = Math.max(0, state.beastHp - atk);
+
+        const weaponText = state.weapon === `flute` ? `吹奏獵笛音浪` : `射出神箭`;
+        playTone(state.weapon === `flute` ? `flute` : `arrow`);
+        triggerCombatFX(state.weapon === `flute` ? `flute` : `arrow`);
+        showToast(`${weaponText}！-${atk} HP｜+${beadGain} 貝珠`);
+
+        state.lastFeedback = {
+          isCorrect: true,
+          title: `答對了！「${q.word}」就是「${q.zh}」`,
+          detail: `${weaponText}命中${stage.beastName}造成 ${atk} 點傷害，獲得 ${beadGain} 貝珠${bonus > 0 ? `（含連擊獎勵 +5）` : ``}！`,
+          nextLabel: state.beastHp <= 0 ? (state.stageIndex === STAGES.length - 1 ? `迎向最終榮耀` : `進入部落工坊`) : `繼續下一題`
+        };
+      } else {
+        state.combo = 0;
+        state.missedLog.push({ q: q.q, answer: q.answer });
+        state.heroHp = Math.max(0, state.heroHp - stage.atk);
+
+        playTone(`wrong`);
+        triggerCombatFX(`beast-hit`);
+        showToast(`${stage.beastName}反擊！-${stage.atk} HP`);
+
+        let reviveNote = ``;
+        if (state.heroHp <= 0 && state.charms > 0) {
+          state.charms -= 1;
+          state.heroHp = 60;
+          reviveNote = ` 祈福鷹羽護身符發動祖靈庇佑，為你恢復 60 點體力！`;
+          playTone(`chime`);
+        }
+
+        state.lastFeedback = {
+          isCorrect: false,
+          title: `這題答錯了！正確答案是：【${q.answer}】`,
+          detail: `受到${stage.beastName}的試煉衝擊扣除 ${stage.atk} 點體力。${reviveNote}`,
+          nextLabel: state.heroHp <= 0 ? `查看試煉結果` : `記住了，繼續迎戰`
+        };
+      }
+
+      renderAll();
+      persistState();
+    }
+
+    function advanceBattle() {
+      if (!state.awaitingNext) return;
+      if (state.heroHp <= 0) {
+        state.phase = `defeat`;
+        renderAll();
+        persistState();
+        return;
+      }
+
+      if (state.beastHp <= 0) {
+        const clearedStage = STAGES[state.stageIndex];
+        state.beads += clearedStage.clearReward;
+        playTone(`chime`);
+
+        if (state.stageIndex >= STAGES.length - 1) {
+          state.phase = `victory`;
+          showToast(`榮耀通關！+${clearedStage.clearReward} 貝珠`);
+        } else {
+          state.phase = `shop`;
+          showToast(`過關獎勵 +${clearedStage.clearReward} 貝珠！`);
+        }
+        renderAll();
+        persistState();
+        return;
+      }
+
+      drawNextQuestion();
+      renderAll();
+      persistState();
+    }
+
+    function buyShopItem(itemId) {
+      if (state.phase !== `shop`) return;
+      const item = SHOP_ITEMS.find(function (x) { return x.id === itemId; });
+      if (!item || state.beads < item.price) return;
+
+      state.beads -= item.price;
+      if (item.id === `potion`) {
+        state.potions += 1;
+        showToast(`獲得 山泉水竹筒 ×1`);
+      } else if (item.id === `crystal`) {
+        state.crystalCount += 1;
+        showToast(`裝備 祖靈琉璃珠！攻擊力 +10`);
+      } else if (item.id === `charm`) {
+        state.charms += 1;
+        showToast(`獲得 祈福鷹羽護身符 ×1`);
+      }
+      playTone(`chime`);
+      renderAll();
+      persistState();
+    }
+
+    function enterNextStage() {
+      if (state.phase !== `shop`) return;
+      if (state.stageIndex < STAGES.length - 1) {
+        state.stageIndex += 1;
+        state.beastHp = STAGES[state.stageIndex].maxHp;
+        state.phase = `battle`;
+        drawNextQuestion();
+        renderAll();
+        persistState();
+      }
+    }
+
+    function usePotionInBattle() {
+      if (state.potions <= 0 || state.heroHp >= state.heroMaxHp) return;
+      state.potions -= 1;
+      const before = state.heroHp;
+      state.heroHp = Math.min(state.heroMaxHp, state.heroHp + 45);
+      const healed = state.heroHp - before;
+      playTone(`chime`);
+      showToast(`飲用山泉水竹筒！恢復 +${healed} HP`);
+      renderAll();
+      persistState();
+    }
+
+    function selectWeapon(w) {
+      if (w !== `arrow` && w !== `flute`) return;
+      state.weapon = w;
+      renderHUD();
+      renderScene();
+      persistState();
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById(`btn-sound`);
+      if (btn) btn.textContent = soundEnabled ? `音效：開啟` : `音效：靜音`;
+    }
+
+    function toggleGlossary() {
+      glossaryOpen = !glossaryOpen;
+      const sec = document.getElementById(`glossary-section`);
+      const btn = document.getElementById(`btn-glossary`);
+      if (sec) sec.classList.toggle(`hidden`, !glossaryOpen);
+      if (btn) btn.textContent = glossaryOpen ? `收起詞彙冊` : `部落詞彙冊 (50)`;
+      if (glossaryOpen) renderGlossary();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重來`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重新開始`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重新開始`;
+      restartAdventure();
+    }
+
+    function restartAdventure() {
+      state = createFreshState();
+      drawNextQuestion();
+      renderAll();
+      persistState();
+      showToast(`新的部落試煉開始了！`);
+    }
+
+    // Keyboard shortcuts (1-4 for options, Enter/Space for next turn)
+    document.addEventListener(`keydown`, function (evt) {
+      if (document.activeElement && document.activeElement.tagName === `INPUT`) return;
+      if (state.phase === `battle`) {
+        if (!state.awaitingNext && [`1`, `2`, `3`, `4`].indexOf(evt.key) !== -1) {
+          submitAnswer(Number(evt.key) - 1);
+        } else if (state.awaitingNext && evt.key === `Enter`) {
+          evt.preventDefault();
+          advanceBattle();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 8. State Persistence via notebookAppApi
+    // =========================================================================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(state);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && typeof saved.stageIndex === `number`) {
+            state = Object.assign(createFreshState(), saved);
+            if (!state.currentQuestion && state.phase === `battle`) {
+              drawNextQuestion();
+            }
+          } else {
+            drawNextQuestion();
+          }
+        } else {
+          drawNextQuestion();
+        }
+      } catch (e) {
+        drawNextQuestion();
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
